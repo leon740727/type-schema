@@ -1,5 +1,5 @@
 {
-  "name": "type-schema",
+  "name": "@leon740727/type-schema",
   "version": "0.0.3",
   "description": "",
   "main": "dst/src/index.js",
