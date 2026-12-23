@@ -15,4 +15,4 @@ export declare function number(): import("./type").AtomSchema<number, number>;
 export declare function boolean(): import("./type").AtomSchema<boolean, boolean>;
 export declare function bigint(): import("./type").AtomSchema<bigint, bigint>;
 export declare function date(): import("./type").AtomSchema<Date, Date>;
-export declare function enums<T extends number | string>(valids: T[]): import("./type").AtomSchema<T, T>;
+export declare function enums<T extends number | string | boolean>(valids: T[]): import("./type").AtomSchema<T, T>;

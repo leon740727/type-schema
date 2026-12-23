@@ -64,7 +64,7 @@ export function date() {
   );
 }
 
-export function enums<T extends number | string>(valids: T[]) {
+export function enums<T extends number | string | boolean>(valids: T[]) {
   return Schema.value<T>((v) =>
     valids.includes(v)
       ? null
