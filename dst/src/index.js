@@ -44,7 +44,7 @@ function bigint() {
 }
 exports.bigint = bigint;
 function date() {
-    return (0, exports.value)((v) => (v instanceof Date ? null : "is not a Date"));
+    return (0, exports.value)((v) => v instanceof Date && !Number.isNaN(v.getTime()) ? null : "is not a Date");
 }
 exports.date = date;
 function enums(valids) {

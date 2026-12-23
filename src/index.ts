@@ -59,7 +59,9 @@ export function bigint() {
 }
 
 export function date() {
-  return value<Date>((v) => (v instanceof Date ? null : "is not a Date"));
+  return value<Date>((v) =>
+    v instanceof Date && !Number.isNaN(v.getTime()) ? null : "is not a Date",
+  );
 }
 
 export function enums<T extends number | string>(valids: T[]) {

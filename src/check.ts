@@ -44,7 +44,7 @@ function _check(schema: Schema, value): Optional<Error> {
       });
     }
   } else if (schema.type === SchemaType.array) {
-    if (value instanceof Array) {
+    if (Array.isArray(value)) {
       return checkArray(schema.itemSchema, value);
     } else {
       return Optional.of({

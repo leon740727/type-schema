@@ -38,7 +38,7 @@ function _check(schema, value) {
         }
     }
     else if (schema.type === type_1.SchemaType.array) {
-        if (value instanceof Array) {
+        if (Array.isArray(value)) {
             return checkArray(schema.itemSchema, value);
         }
         else {
