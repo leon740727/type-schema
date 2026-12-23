@@ -6,7 +6,7 @@ import { assert, pair } from "./util";
 
 export function transform<S extends Schema>(
   schema: S,
-  value
+  value,
 ): Result<string, build<S, true>> {
   return check(schema, value)
     .map((error) => Result.fail<string, build<S, true>>(error))
@@ -40,7 +40,7 @@ function transformAtom<S extends Schema>(schema: S, value): build<S, true> {
 
 function transformArray<S extends Schema>(
   schema: S,
-  values: any[]
+  values: any[],
 ): build<S, true> {
   assert(schema.type === SchemaType.array, "");
   //@ts-ignore
@@ -49,18 +49,18 @@ function transformArray<S extends Schema>(
 
 function transformTuple<S extends Schema>(
   schema: S,
-  values: any[]
+  values: any[],
 ): build<S, true> {
   assert(schema.type === SchemaType.tuple, "");
   assert(schema.innerSchema, "");
   return zip(schema.innerSchema, values).map(([schema, value]) =>
-    _transform(schema, value)
+    _transform(schema, value),
   ) as any;
 }
 
 function transformUnion<S extends Schema>(
   schema: S,
-  value: any
+  value: any,
 ): build<S, true> {
   assert(schema.type === SchemaType.union, "");
   assert(schema.innerSchema, "");
@@ -74,7 +74,7 @@ function transformUnion<S extends Schema>(
 
 function transformObject<S extends Schema>(
   schema: S,
-  value: { [field: string]: any }
+  value: { [field: string]: any },
 ): build<S, true> {
   const innerSchema = (schema as fetchObject<Schema>).innerSchema;
   assert(innerSchema, "object inner schema is null or undefined");
@@ -89,8 +89,8 @@ function transformObject<S extends Schema>(
 
   const v2 = fromPairs(
     todos.map(([field, schema]) =>
-      pair(field, _transform(schema, value[field]))
-    )
+      pair(field, _transform(schema, value[field])),
+    ),
   );
   return mergeRight(value, v2) as any;
 }

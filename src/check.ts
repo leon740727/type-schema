@@ -72,7 +72,7 @@ function _check(schema: Schema, value): Optional<Error> {
 
 function checkObject(
   schema: InnerSchemaForObjectSchema,
-  value
+  value,
 ): Optional<Error> {
   // schema 沒有規範到的欄位不檢查
   const toChecks: [string, Schema][] = toPairs(schema)
@@ -113,7 +113,7 @@ function checkTuple(schemas: Schema[], values: any[]): Optional<Error> {
       _check(schema, value).map((error) => ({
         paths: [],
         msg: `tuple item ${idx} is wrong (${error2string(error)})`,
-      }))
+      })),
     );
 
     return Optional.of(Optional.filter(errors)[0]);

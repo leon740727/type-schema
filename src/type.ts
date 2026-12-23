@@ -26,7 +26,7 @@ export class AtomSchema<VT, VT2> {
     readonly isOptional: boolean,
     readonly isa: (v) => string | null, // 傳回錯誤訊息
     readonly transform: (v: VT) => VT2,
-    readonly attr: Attr // 額外附加的屬性
+    readonly attr: Attr, // 額外附加的屬性
   ) {}
 
   nullable() {
@@ -37,7 +37,7 @@ export class AtomSchema<VT, VT2> {
       this.isOptional,
       this.isa,
       this.transform,
-      this.attr
+      this.attr,
     );
   }
 
@@ -49,7 +49,7 @@ export class AtomSchema<VT, VT2> {
       true,
       this.isa,
       this.transform,
-      this.attr
+      this.attr,
     );
   }
 
@@ -61,7 +61,7 @@ export class AtomSchema<VT, VT2> {
       this.isOptional,
       this.isa,
       fn,
-      this.attr
+      this.attr,
     );
   }
 
@@ -74,13 +74,13 @@ export class AtomSchema<VT, VT2> {
       this.isOptional,
       this.isa,
       this.transform,
-      newAttr
+      newAttr,
     );
   }
 }
 
 export class ArraySchema<
-  InnerSchema extends InnerSchemaForArraySchema | null | undefined
+  InnerSchema extends InnerSchemaForArraySchema | null | undefined,
 > {
   readonly innerSchema: InnerSchema;
 
@@ -89,7 +89,7 @@ export class ArraySchema<
     readonly itemSchema: Schema,
     readonly isNullable: boolean,
     readonly isOptional: boolean,
-    readonly attr: Attr // 額外附加的屬性
+    readonly attr: Attr, // 額外附加的屬性
   ) {}
 
   nullable() {
@@ -98,7 +98,7 @@ export class ArraySchema<
       this.itemSchema,
       true,
       this.isOptional,
-      this.attr
+      this.attr,
     );
   }
 
@@ -108,7 +108,7 @@ export class ArraySchema<
       this.itemSchema,
       this.isNullable,
       true,
-      this.attr
+      this.attr,
     );
   }
 
@@ -119,20 +119,20 @@ export class ArraySchema<
       this.itemSchema,
       this.isNullable,
       this.isOptional,
-      newAttr
+      newAttr,
     );
   }
 }
 
 export class ObjectSchema<
-  InnerSchema extends InnerSchemaForObjectSchema | null | undefined
+  InnerSchema extends InnerSchemaForObjectSchema | null | undefined,
 > {
   constructor(
     readonly type: SchemaType.object,
     readonly innerSchema: InnerSchema,
     readonly isNullable: boolean,
     readonly isOptional: boolean,
-    readonly attr: Attr // 額外附加的屬性
+    readonly attr: Attr, // 額外附加的屬性
   ) {}
 
   nullable() {
@@ -141,7 +141,7 @@ export class ObjectSchema<
       this.innerSchema,
       true,
       this.isOptional,
-      this.attr
+      this.attr,
     );
   }
 
@@ -151,7 +151,7 @@ export class ObjectSchema<
       this.innerSchema,
       this.isNullable,
       true,
-      this.attr
+      this.attr,
     );
   }
 
@@ -162,20 +162,20 @@ export class ObjectSchema<
       this.innerSchema,
       this.isNullable,
       this.isOptional,
-      newAttr
+      newAttr,
     );
   }
 }
 
 class TupleSchema<
-  InnerSchema extends [Schema, ...Schema[]] | null | undefined
+  InnerSchema extends [Schema, ...Schema[]] | null | undefined,
 > {
   constructor(
     readonly type: SchemaType.tuple,
     readonly innerSchema: InnerSchema,
     readonly isNullable: boolean,
     readonly isOptional: boolean,
-    readonly attr: Attr // 額外附加的屬性
+    readonly attr: Attr, // 額外附加的屬性
   ) {}
 
   nullable() {
@@ -184,7 +184,7 @@ class TupleSchema<
       this.innerSchema,
       true,
       this.isOptional,
-      this.attr
+      this.attr,
     );
   }
 
@@ -194,7 +194,7 @@ class TupleSchema<
       this.innerSchema,
       this.isNullable,
       true,
-      this.attr
+      this.attr,
     );
   }
 
@@ -205,7 +205,7 @@ class TupleSchema<
       this.innerSchema,
       this.isNullable,
       this.isOptional,
-      newAttr
+      newAttr,
     );
   }
 }
@@ -216,7 +216,7 @@ class UnionSchema<InnerSchema extends Schema[] | null | undefined> {
     readonly innerSchema: InnerSchema,
     readonly isNullable: boolean,
     readonly isOptional: boolean,
-    readonly attr: Attr // 額外附加的屬性
+    readonly attr: Attr, // 額外附加的屬性
   ) {}
 
   nullable() {
@@ -225,7 +225,7 @@ class UnionSchema<InnerSchema extends Schema[] | null | undefined> {
       this.innerSchema,
       true,
       this.isOptional,
-      this.attr
+      this.attr,
     );
   }
 
@@ -235,7 +235,7 @@ class UnionSchema<InnerSchema extends Schema[] | null | undefined> {
       this.innerSchema,
       this.isNullable,
       true,
-      this.attr
+      this.attr,
     );
   }
 
@@ -246,7 +246,7 @@ class UnionSchema<InnerSchema extends Schema[] | null | undefined> {
       this.innerSchema,
       this.isNullable,
       this.isOptional,
-      newAttr
+      newAttr,
     );
   }
 }
@@ -273,7 +273,7 @@ export namespace Schema {
       false,
       isa,
       (v: T) => v,
-      {}
+      {},
     );
   }
 
@@ -287,7 +287,7 @@ export namespace Schema {
       innerSchema,
       false,
       false,
-      {}
+      {},
     );
   }
 
@@ -319,49 +319,48 @@ export type build<S extends Schema, transformed extends boolean> = S extends {
 }
   ? buildObj<fetchObject<S>["innerSchema"], transformed>
   : S extends { type: SchemaType.array }
-  ? buildArray<fetchArray<S>["innerSchema"], transformed>
-  : S extends { type: SchemaType.tuple }
-  ? buildTuple<fetchTuple<S>["innerSchema"], transformed>
-  : S extends { type: SchemaType.union }
-  ? buildUnion<fetchUnion<S>["innerSchema"], transformed>
-  : S extends { type: SchemaType.atom }
-  ? buildAtom<fetchAtom<S>, transformed>
-  : never;
+    ? buildArray<fetchArray<S>["innerSchema"], transformed>
+    : S extends { type: SchemaType.tuple }
+      ? buildTuple<fetchTuple<S>["innerSchema"], transformed>
+      : S extends { type: SchemaType.union }
+        ? buildUnion<fetchUnion<S>["innerSchema"], transformed>
+        : S extends { type: SchemaType.atom }
+          ? buildAtom<fetchAtom<S>, transformed>
+          : never;
 
 type buildObj<
   OS extends InnerSchemaForObjectSchema | null | undefined,
-  transformed extends boolean
+  transformed extends boolean,
 > = OS extends InnerSchemaForObjectSchema
   ? flatten<addQuestionMarks<{ [f in keyof OS]: build<OS[f], transformed> }>>
   : OS;
 
 type buildArray<
   S extends InnerSchemaForArraySchema | null | undefined,
-  transformed extends boolean
+  transformed extends boolean,
 > = S extends InnerSchemaForArraySchema ? build<S[number], transformed>[] : S;
 
 type buildTuple<
   S extends any[] | null | undefined,
-  transformed extends boolean
+  transformed extends boolean,
 > = S extends [Schema, ...Schema[]]
   ? [
       build<resolveTuple<S>[0], transformed>,
-      ...buildTuple<resolveTuple<S>[1], transformed>
+      ...buildTuple<resolveTuple<S>[1], transformed>,
     ]
   : S;
 
 type buildUnion<
   S extends Schema[] | null | undefined,
-  transformed extends boolean
+  transformed extends boolean,
 > = S extends Schema[] ? build<S[number], transformed> : S;
 
 type buildAtom<
   S extends Schema | null | undefined,
-  transformed extends boolean
+  transformed extends boolean,
 > = S extends Schema
   ? transformed extends true
-    ?
-        | ReturnType<fetchAtom<S>["transform"]>
-        | Extract<fetchAtom<S>["value"], null | undefined>
+    ? | ReturnType<fetchAtom<S>["transform"]>
+      | Extract<fetchAtom<S>["value"], null | undefined>
     : fetchAtom<S>["value"]
   : S;

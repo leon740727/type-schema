@@ -10,7 +10,7 @@ export const tuple = Schema.tuple;
 export const union = Schema.union;
 export type buildType<
   T extends Schema,
-  transformed extends boolean = true
+  transformed extends boolean = true,
 > = build<T, transformed>;
 
 export function check(schema: Schema, value): string | null {
@@ -20,12 +20,12 @@ export function check(schema: Schema, value): string | null {
 type Result<R> = [string, null] | [null, R];
 export function transform<S extends Schema>(
   schema: S,
-  value
+  value,
 ): Result<build<S, true>> {
   return _transform(schema, value).either(
     //@ts-ignore
     (error) => [error, null] as Result<build<S, true>>,
-    (value) => [null, value]
+    (value) => [null, value],
   );
 }
 
@@ -36,25 +36,25 @@ export function any() {
 
 export function string() {
   return value<string>((v) =>
-    typeof v === "string" ? null : "is not a string"
+    typeof v === "string" ? null : "is not a string",
   );
 }
 
 export function number() {
   return value<number>((v) =>
-    typeof v === "number" ? null : "is not a number"
+    typeof v === "number" ? null : "is not a number",
   );
 }
 
 export function boolean() {
   return value<boolean>((v) =>
-    typeof v === "boolean" ? null : "is not a boolean"
+    typeof v === "boolean" ? null : "is not a boolean",
   );
 }
 
 export function bigint() {
   return value<bigint>((v) =>
-    typeof v === "bigint" ? null : "is not a bigint"
+    typeof v === "bigint" ? null : "is not a bigint",
   );
 }
 
@@ -66,6 +66,6 @@ export function enums<T extends number | string>(valids: T[]) {
   return Schema.value<T>((v) =>
     valids.includes(v)
       ? null
-      : `not a valid enum value, value should be one of [${valids}]`
+      : `not a valid enum value, value should be one of [${valids}]`,
   );
 }

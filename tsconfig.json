@@ -5,7 +5,7 @@
         "strictNullChecks": true,
         "target": "ES6",
         "module": "commonjs",
-        // "jsx": "react",
+        "types": ["node"],
     },
     "files": [
         "src/index.ts",

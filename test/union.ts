@@ -64,7 +64,7 @@ describe("tuple", () => {
     assert(
       m.transform(schema, [{ name: "red", rgb: [1, 2, 3] }])[1]![0].name ===
         "red",
-      "t2"
+      "t2",
     );
 
     assertOk(m.transform(schema, true), "t3");
@@ -92,11 +92,11 @@ describe("tuple", () => {
 
     assertOk(
       m.transform(carSchema, { name: "toyota", color: { name: "red" } }),
-      "e1"
+      "e1",
     );
     assertError(
       m.transform(carSchema, { name: "toyota", color: { name: "blue" } }),
-      "e2"
+      "e2",
     );
   });
 });

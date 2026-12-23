@@ -22,11 +22,11 @@ describe("enums", () => {
     assert.strictEqual(Schema.transform(schema, 2)[0], null);
     assert.strictEqual(
       Schema.transform(schema, 3)[0],
-      "not a valid enum value, value should be one of [1,2,yes,no]"
+      "not a valid enum value, value should be one of [1,2,yes,no]",
     );
     assert.strictEqual(
       Schema.transform(schema, "e")[0],
-      "not a valid enum value, value should be one of [1,2,yes,no]"
+      "not a valid enum value, value should be one of [1,2,yes,no]",
     );
   });
 });
